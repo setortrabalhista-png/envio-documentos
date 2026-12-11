@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envio de documentos – VLV Advogados</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --azul: #003146; --azul2: #0a4560; --creme: #f3e3c0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Montserrat, system-ui, sans-serif; background: var(--azul); color: #1f2937; }
+  .caixa { max-width: 560px; margin: 24px auto; background: #fff; border-radius: 14px; padding: 0 24px 24px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  .topo { background: var(--azul); margin: 0 -24px 20px; padding: 26px 24px 18px; text-align: center; border-bottom: 4px solid var(--creme); }
+  .topo .logo { width: 220px; max-width: 70%; }
+  .topo p { color: var(--creme); margin: 10px 0 0; font-size: .95rem; letter-spacing: 1px; text-transform: uppercase; }
+  p.sub { margin: 0 0 20px; color: #4b5563; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input[type=text], textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; font-family: inherit; }
+  input[type=text]:focus, textarea:focus { outline: 2px solid var(--azul); border-color: var(--azul); }
+  .area { border: 2px dashed #9ca3af; border-radius: 10px; padding: 22px; text-align: center; cursor: pointer; background: #f7f4ec; border-color: #c9b98f; }
+  .area strong { color: var(--azul); }
+  input[type=file] { display: none; }
+  ul { list-style: none; padding: 0; margin: 12px 0 0; }
+  li { padding: 8px 0; border-bottom: 1px solid #eee; font-size: .92rem; }
+  .barra { height: 6px; background: #e5e7eb; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .barra div { height: 100%; width: 0; background: var(--azul); transition: width .2s; }
+  .ok .barra div { background: #16a34a; } .erro .barra div { background: #dc2626; }
+  button { width: 100%; margin-top: 20px; padding: 14px; font-size: 1.05rem; font-weight: 600; color: #fff; background: var(--azul); border: 0; border-radius: 8px; cursor: pointer; font-family: inherit; }
+  button:hover { background: var(--azul2); }
+  button:disabled { background: #9ca3af; }
+  .msg { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; }
+  .msg.sucesso { display: block; background: #dcfce7; color: #166534; }
+  .msg.falha { display: block; background: #fee2e2; color: #991b1b; }
+  small { color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="caixa">
+  <div class="topo">
+    <img class="logo" alt="VLV Advogados" src="data:image/png;base64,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">
+    <p>Envio de documentos</p>
+  </div>
+  <p class="sub">Envie aqui seus documentos, fotos, vídeos e áudios. É rápido e seguro.</p>
+
+  <label for="nome">Nome completo *</label>
+  <input type="text" id="nome" autocomplete="name">
+
+  <label for="doc">CPF ou nº do processo</label>
+  <input type="text" id="doc">
+
+  <label for="obs">O que você está enviando? (opcional)</label>
+  <textarea id="obs" rows="2"></textarea>
+
+  <label>Arquivos *</label>
+  <div class="area" id="area"><strong>Toque aqui para escolher os arquivos</strong><br><small>PDF, fotos, vídeos, áudios. Pode escolher vários.</small></div>
+  <input type="file" id="arquivos" multiple>
+  <ul id="lista"></ul>
+
+  <button id="enviar">Enviar</button>
+  <div class="msg" id="msg"></div>
+  <p><small>Não feche esta página até aparecer a mensagem de confirmação.</small></p>
+</div>
+
+<script>
+// Cole aqui o endereço do App da Web do Google Apps Script (termina em /exec)
+const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbz7Yn5pbxlqsvOQjYuZ5-3FlCUkMda4phFC_Espzra7qDI91s3rmjA7Ielr5c4rjQ47wg/exec';
+const PARTE = 8 * 1024 * 1024; // 8 MB por pedaço (múltiplo de 256 KB)
+
+const $ = id => document.getElementById(id);
+let arquivos = [];
+
+$('area').onclick = () => $('arquivos').click();
+$('arquivos').onchange = e => {
+  arquivos = arquivos.concat(Array.from(e.target.files));
+  e.target.value = '';
+  desenhar();
+};
+
+function tamanho(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.ceil(b / 1024) + ' KB'; }
+
+function desenhar() {
+  $('lista').innerHTML = '';
+  arquivos.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.id = 'f' + i;
+    li.innerHTML = '<span></span><div class="barra"><div></div></div>';
+    li.querySelector('span').textContent = f.name + ' (' + tamanho(f.size) + ')';
+    $('lista').appendChild(li);
+  });
+}
+
+async function chamar(dados, tentativas = 3) {
+  for (let t = 1; t <= tentativas; t++) {
+    try {
+      const r = await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(dados) });
+      const j = await r.json();
+      if (j.ok) return j;
+      if (t === tentativas) throw new Error(j.erro);
+    } catch (err) {
+      if (t === tentativas) throw err;
+    }
+    await new Promise(r => setTimeout(r, 2000 * t));
+  }
+}
+
+function base64(blob) {
+  return new Promise((ok, falha) => {
+    const fr = new FileReader();
+    fr.onload = () => ok(fr.result.split(',')[1] || '');
+    fr.onerror = falha;
+    fr.readAsDataURL(blob);
+  });
+}
+
+async function enviarArquivo(f, i, nome, doc) {
+  const li = $('f' + i), barra = li.querySelector('.barra div');
+  if (f.size === 0) throw new Error('arquivo vazio');
+  const s = await chamar({ acao: 'iniciar', nome, doc, arquivo: f.name, tipo: f.type, tamanho: f.size });
+  for (let inicio = 0; inicio < f.size; inicio += PARTE) {
+    const pedaco = f.slice(inicio, Math.min(inicio + PARTE, f.size));
+    await chamar({ acao: 'parte', sessao: s.sessao, inicio, total: f.size, dados: await base64(pedaco) });
+    barra.style.width = Math.round(Math.min(inicio + PARTE, f.size) / f.size * 100) + '%';
+  }
+  li.className = 'ok';
+}
+
+$('enviar').onclick = async () => {
+  const nome = $('nome').value.trim(), doc = $('doc').value.trim(), obs = $('obs').value.trim();
+  const msg = $('msg'); msg.className = 'msg';
+  if (!nome) { msg.textContent = 'Informe seu nome completo.'; msg.className = 'msg falha'; return; }
+  if (!arquivos.length) { msg.textContent = 'Escolha pelo menos um arquivo.'; msg.className = 'msg falha'; return; }
+
+  $('enviar').disabled = true; $('enviar').textContent = 'Enviando...';
+  const enviados = [], falhas = [];
+  for (let i = 0; i < arquivos.length; i++) {
+    try { await enviarArquivo(arquivos[i], i, nome, doc); enviados.push(arquivos[i].name); }
+    catch (e) { $('f' + i).className = 'erro'; falhas.push(arquivos[i].name); }
+  }
+  if (enviados.length) { try { await chamar({ acao: 'concluir', nome, doc, obs, arquivos: enviados }); } catch (e) {} }
+
+  if (!falhas.length) {
+    msg.textContent = 'Pronto! Recebemos seus ' + enviados.length + ' arquivo(s). Obrigado.';
+    msg.className = 'msg sucesso';
+    arquivos = []; $('enviar').textContent = 'Enviar mais arquivos';
+  } else {
+    msg.textContent = 'Não foi possível enviar: ' + falhas.join(', ') + '. Verifique a internet e tente de novo.';
+    msg.className = 'msg falha';
+    arquivos = arquivos.filter(f => falhas.includes(f.name)); desenhar();
+    $('enviar').textContent = 'Tentar de novo';
+  }
+  $('enviar').disabled = false;
+};
+</script>
+</body>
+</html>
